@@ -1,0 +1,125 @@
+/* motion.css — transition layer, scoped under html.fx-on (set by motion.js unless the visitor asked for reduced motion).
+   Part A is the language-entry show piece. Part B keeps the rest of the site quiet: short fades only.
+   Remove the two motion.* tags in index.html to switch it all off. */
+@property --fx-r{syntax:'<length>';inherits:true;initial-value:0px}
+:root{--fx-out:cubic-bezier(.16,1,.3,1);--fx-inout:cubic-bezier(.76,0,.24,1);--fx-navy:#062a52;--fx-red:#b12c2d}
+
+/* ================= A. language entry ================= */
+/* A1. production-line vignette (replaces the two static rings) */
+html.fx-on .welcome-ring,html.fx-on .welcome-orbit,html.fx-on .welcome-cross{display:none}
+html.fx-on .welcome-visual{height:auto;max-width:540px;overflow:visible;padding-bottom:20px;animation:fxRise .9s .25s var(--fx-out) both}
+.mf-scene{display:block;width:100%;height:auto;position:relative;overflow:visible}
+.mf-scene *{transform-box:fill-box;transform-origin:center;vector-effect:non-scaling-stroke}
+.mf-line{fill:none;stroke:#8fa3b6;stroke-width:1}
+.mf-ink{fill:none;stroke:#183044;stroke-width:1.4;stroke-linejoin:round;stroke-linecap:round}
+.mf-solid{fill:#f8fafc;stroke:#183044;stroke-width:1.4;stroke-linejoin:round}
+.mf-dark{fill:#183044;stroke:none}
+.mf-red{fill:none;stroke:var(--fx-red);stroke-width:1.4;stroke-linecap:round}
+.mf-text{font:400 7.5px/1 Arial,'Helvetica Neue',sans-serif;letter-spacing:1px;fill:#5f7589;stroke:none}
+.mf-text.red{fill:var(--fx-red)}
+/* chimney smoke */
+.mf-smoke circle{fill:none;stroke:#8fa3b6;stroke-width:1;animation:mfSmoke 4.8s linear infinite}
+.mf-smoke circle:nth-child(2){animation-delay:-1.6s}.mf-smoke circle:nth-child(3){animation-delay:-3.2s}
+@keyframes mfSmoke{0%{transform:translate(0,0) scale(.5);opacity:0}15%{opacity:.9}100%{transform:translate(9px,-26px) scale(1.7);opacity:0}}
+/* hopper pellets + two-roll mill */
+.mf-pellet{fill:#183044;stroke:none;animation:mfDrop 1.2s linear infinite}
+.mf-pellet+.mf-pellet{animation-delay:-.4s}.mf-pellet+.mf-pellet+.mf-pellet{animation-delay:-.8s}
+@keyframes mfDrop{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(20px);opacity:0}}
+.mf-roll-a{animation:mfSpin 3.2s linear infinite}.mf-roll-b{animation:mfSpin 3.2s linear infinite reverse}
+@keyframes mfSpin{to{transform:rotate(360deg)}}
+.mf-sheet{fill:none;stroke:#183044;stroke-width:4.5;stroke-linecap:round;stroke-dasharray:9 3;animation:mfFeed 1s linear infinite}
+@keyframes mfFeed{to{stroke-dashoffset:-12}}
+/* moulding press: one stroke every 2.4s */
+.mf-platen{animation:mfPress 2.4s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes mfPress{0%{transform:translateY(40px)}22%,66%{transform:translateY(0)}88%,100%{transform:translateY(40px)}}
+.mf-heat path{fill:none;stroke:var(--fx-red);stroke-width:1.2;stroke-linecap:round;animation:mfHeat 2.4s ease-out infinite}
+.mf-heat path:nth-child(2){animation-delay:.18s}.mf-heat path:nth-child(3){animation-delay:.36s}
+@keyframes mfHeat{0%,5%{transform:translateY(8px);opacity:0}25%{opacity:.85}60%,100%{transform:translateY(-10px);opacity:0}}
+.mf-spark{animation:mfSpark 2.4s linear infinite}
+@keyframes mfSpark{0%,86%{opacity:0}90%,97%{opacity:1}100%{opacity:0}}
+/* conveyor + parts */
+.mf-belt{fill:none;stroke:#183044;stroke-width:1.4;stroke-dasharray:6 5;animation:mfBelt 1.2s linear infinite}
+@keyframes mfBelt{to{stroke-dashoffset:-11}}
+.mf-wheel{animation:mfSpin 2.4s linear infinite}
+.mf-part{animation:mfTravel 7.2s linear infinite}
+.mf-fkm ellipse{fill:none;stroke:#6b4a3a;stroke-width:4}
+.mf-temp{opacity:0;animation:mfTemp 7.2s linear infinite}
+@keyframes mfTemp{0%,2%{opacity:0}6%,30%{opacity:1}33.3%,100%{opacity:0}}
+@keyframes mfTravel{0%{transform:translateX(0);opacity:0}3%{opacity:1}93%{opacity:1}100%{transform:translateX(232px);opacity:0}}
+.mf-nbr ellipse{fill:none;stroke:#183044;stroke-width:4}
+.mf-vmq ellipse{fill:#b12c2d14;stroke:#d27f7f;stroke-width:4}
+.mf-vmq .hi{fill:none;stroke:#ffffffcc;stroke-width:1;stroke-dasharray:7 60}
+/* hardness gauge */
+.mf-needle{transform-origin:50% 100%;animation:mfNeedle 2.4s cubic-bezier(.3,1.6,.5,1) infinite}
+@keyframes mfNeedle{0%,12%{transform:rotate(-52deg)}40%{transform:rotate(24deg)}52%{transform:rotate(15deg)}62%,86%{transform:rotate(19deg)}100%{transform:rotate(-52deg)}}
+.mf-probe{stroke-dasharray:2 3;animation:mfBelt 1.2s linear infinite reverse}
+.mf-ok{animation:mfOk 2.4s linear infinite}
+@keyframes mfOk{0%,40%{opacity:.15}48%,86%{opacity:1}100%{opacity:.15}}
+@media(max-width:700px){html.fx-on .welcome-visual{display:block;margin-top:14px;padding-bottom:16px}}
+
+/* A2. language cards lean toward the pointer */
+html.fx-on .language-cards{perspective:1000px}
+html.fx-on .language-card.language-card{transition:transform .5s var(--fx-out),box-shadow .35s,border-color .25s,background .25s}
+html.fx-on .language-card.language-card:hover:not(:disabled){transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-8px) translateZ(10px);box-shadow:0 30px 50px -22px #0b2f5a59;transition:transform .12s linear,box-shadow .35s,border-color .25s,background .25s}
+
+/* A3. O-ring aperture: language chosen -> site */
+.fx-iris{position:fixed;inset:0;z-index:60;color:#fff;pointer-events:none;--fx-edge:transparent;--fx-edge2:transparent;
+  background:
+    radial-gradient(circle at 50% 50%,transparent var(--fx-r),var(--fx-edge) var(--fx-r),var(--fx-edge) calc(var(--fx-r) + 10px),transparent calc(var(--fx-r) + 10px)),
+    radial-gradient(circle at 50% 50%,transparent calc(var(--fx-r) + 26px),var(--fx-edge2) calc(var(--fx-r) + 26px),var(--fx-edge2) calc(var(--fx-r) + 27px),transparent calc(var(--fx-r) + 27px)),
+    linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/32px 32px,linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 0 0/32px 32px,
+    radial-gradient(120% 90% at 50% 40%,#0b4a8c,var(--fx-navy) 62%,#041a33);
+  clip-path:circle(0 at var(--fx-x,50%) var(--fx-y,50%));
+  -webkit-mask:radial-gradient(circle at 50% 50%,transparent var(--fx-r),#000 var(--fx-r));mask:radial-gradient(circle at 50% 50%,transparent var(--fx-r),#000 var(--fx-r))}
+.fx-iris.is-cover{animation:fxCover .3s cubic-bezier(.6,0,.3,1) forwards}
+.fx-iris.is-open{clip-path:none;--fx-edge:var(--fx-red);--fx-edge2:#ffffff38;animation:fxOpen .95s var(--fx-inout) forwards}
+@keyframes fxCover{to{clip-path:circle(150vmax at var(--fx-x,50%) var(--fx-y,50%))}}
+@keyframes fxOpen{from{--fx-r:0px}to{--fx-r:120vmax}}
+.fx-iris-mark{--s:min(36vmin,200px);position:absolute;left:0;right:0;top:calc(50% - var(--s)*.5833);display:grid;justify-items:center;gap:18px;text-align:center}
+.fx-iris svg{width:var(--s);height:calc(var(--s)*1.1667);overflow:visible}
+.fx-iris .plate{fill:#ffffff1f;stroke:#fff;stroke-width:1}.fx-iris .pin{stroke:#ffffff99;stroke-width:1.6}
+.fx-iris .mould-top{animation:fxMouldTop 1.4s cubic-bezier(.6,0,.3,1) both}.fx-iris .mould-bottom{animation:fxMouldBottom 1.4s cubic-bezier(.6,0,.3,1) both}
+@keyframes fxMouldTop{0%{transform:translateY(-30px);opacity:0}15%{opacity:1}38%,78%{transform:translateY(12px)}100%{transform:translateY(-22px);opacity:1}}
+@keyframes fxMouldBottom{0%{transform:translateY(30px);opacity:0}15%{opacity:1}38%,78%{transform:translateY(-12px)}100%{transform:translateY(22px);opacity:1}}
+.fx-iris .ring-main{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-dasharray:340;stroke-dashoffset:340;transform-origin:60px 60px;transform:rotate(-90deg);animation:fxDraw .8s .18s var(--fx-inout) forwards}
+.fx-iris .ring-red{fill:none;stroke:var(--fx-red);stroke-width:9;stroke-dasharray:340;stroke-dashoffset:340;transform-origin:60px 60px;transform:rotate(-90deg);animation:fxDraw .8s .32s var(--fx-inout) forwards}
+.fx-iris .ring-dash{fill:none;stroke:#ffffff55;stroke-width:.6;stroke-dasharray:1.5 4;transform-origin:60px 60px;animation:mfSpin 5s linear infinite}
+.fx-iris .tick{stroke:#ffffff80;stroke-width:.7}
+@keyframes fxDraw{to{stroke-dashoffset:0}}
+.fx-iris strong{font-size:clamp(1.1rem,2.6vw,1.6rem);font-weight:800;letter-spacing:.9em;margin-right:-.9em;opacity:0;animation:fxTrack .9s .25s var(--fx-out) forwards}
+.fx-iris small{font-size:.68rem;letter-spacing:.28em;color:#b9cde2;font-variant-numeric:tabular-nums;opacity:0;animation:fxFade .5s .5s forwards}
+@keyframes fxTrack{to{letter-spacing:.42em;margin-right:-.42em;opacity:1}}
+@keyframes fxFade{to{opacity:1}}
+.fx-iris.is-open .fx-iris-mark{animation:fxMarkOut .32s ease-in forwards}
+@keyframes fxMarkOut{to{opacity:0;transform:scale(1.25)}}
+html.fx-on .welcome-screen.is-leaving{animation:none}
+html.fx-hold #site-shell{visibility:hidden}
+
+/* ================= B. rest of the site: quiet and smooth ================= */
+@keyframes fxRise{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+html.fx-hero .hero-copy>*{animation:fxRise .7s var(--fx-out) both}
+html.fx-hero .hero-copy>:nth-child(2){animation-delay:.06s}
+html.fx-hero .hero-copy>:nth-child(3){animation-delay:.12s}
+html.fx-hero .hero-copy>:nth-child(4){animation-delay:.18s}
+html.fx-hero .hero-copy>:nth-child(5){animation-delay:.24s}
+/* page-to-page: a short cross-fade, nothing else */
+html.fx-on::view-transition-old(root){animation:fxSoftOut .16s ease-in both}
+html.fx-on::view-transition-new(root){animation:fxSoftIn .32s .06s var(--fx-out) both}
+@keyframes fxSoftOut{to{opacity:0}}
+@keyframes fxSoftIn{from{opacity:0;transform:translateY(8px)}}
+html.fx-on .fx-swap{animation:fxRise .4s var(--fx-out) both}
+/* cards */
+html.fx-on .product-grid .product-card.product-card{animation:fxCard .45s var(--fx-out) backwards;animation-delay:calc(var(--fx-i,0)*28ms)}
+@keyframes fxCard{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+html.fx-on .product-card.product-card,html.fx-on .category-card.category-card{transition:transform .35s var(--fx-out),box-shadow .35s,border-color .25s}
+/* dialog */
+html.fx-on dialog#dialog{animation:none;opacity:0;transform:translateY(10px) scale(.985);transition:opacity .22s ease,transform .32s var(--fx-out),overlay .32s allow-discrete,display .32s allow-discrete}
+html.fx-on dialog#dialog[open]{opacity:1;transform:none}
+@starting-style{html.fx-on dialog#dialog[open]{opacity:0;transform:translateY(14px) scale(.975)}}
+html.fx-on dialog#dialog::backdrop{background:#071d3900;transition:background .3s,overlay .3s allow-discrete,display .3s allow-discrete}
+html.fx-on dialog#dialog[open]::backdrop{background:#071d39a8}
+@starting-style{html.fx-on dialog#dialog[open]::backdrop{background:#071d3900}}
+/* scroll reveal */
+html.fx-on .reveal-section{transition:opacity .7s var(--fx-out),transform .7s var(--fx-out)}
+html.fx-on .reveal-wait{opacity:0;transform:translateY(18px)}
+@media(prefers-reduced-motion:reduce){.fx-iris,.mf-scene{display:none!important}}
